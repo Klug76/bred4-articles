@@ -12,7 +12,11 @@ Articles and agent skills around Bred4, a Notepad replacement for Windows and ma
 
 ## Скиллы
 
-Пока нет.
+| Скилл | Что делает |
+|---|---|
+| [vm-ui-test](skills/vm-ui-test/SKILL.md) | GUI-приёмка Windows-приложения в одноразовом Hyper-V-клоне |
+
+Подробности — [skills/README.md](skills/README.md).
 
 ## Лицензии
 
