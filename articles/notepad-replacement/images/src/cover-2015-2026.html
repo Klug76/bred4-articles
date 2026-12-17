@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bred4 — обложка «2015 → 2026»</title>
+<style>
+  :root {
+    --paper: #f5f4f0;
+    --ink: #111827;
+    --ink-soft: #6b7280;
+    --ink-faint: #6b7280;
+    --bg: #0b0f14;
+    --fg: #e6edf3;
+    --muted: #7d8590;
+    --accent: #4c9aff;
+    --edge: rgba(17, 24, 39, 0.28);
+    --edge-dark: rgba(255, 255, 255, 0.38);
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  svg { display: block; }
+  .mono { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
+  .cjk { font-family: "Microsoft YaHei", "Yu Gothic", "Malgun Gothic", sans-serif; }
+  .emoji { font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<h1 class="sr-only">Bred4 — обложка статьи о возрождении редактора Bred3</h1>
+<svg width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-label="Слева светлая таблица Bred3 2015 с разъехавшимися колонками; справа тёмная таблица bred4 2026 с выровненной сеткой и цветным эмодзи"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="bgGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="rgba(255,255,255,0.025)"/>
+    </pattern>
+  </defs>
+
+  <rect width="760" height="900" fill="var(--paper)"/>
+  <rect x="760" width="840" height="900" fill="var(--bg)"/>
+  <rect x="760" width="840" height="900" fill="url(#bgGrid)"/>
+  <rect x="758" width="4" height="900" fill="var(--accent)"/>
+
+  <!-- Bred3 -->
+  <text x="72" y="240" class="mono" font-size="140" font-weight="700"
+        fill="var(--ink)" letter-spacing="-6">2015</text>
+  <text x="76" y="285" class="mono" font-size="26" fill="var(--ink-soft)">Bred3</text>
+
+  <rect x="72" y="420" width="608" height="180" fill="none"
+        stroke="var(--edge)" stroke-width="1.5"/>
+  <line x1="72" y1="480" x2="680" y2="480" stroke="var(--edge)" stroke-width="1"/>
+  <line x1="72" y1="540" x2="680" y2="540" stroke="var(--edge)" stroke-width="1"/>
+  <line x1="280" y1="420" x2="280" y2="600" stroke="var(--edge)" stroke-width="1"/>
+  <polyline points="500,420 500,500 520,500 520,600" fill="none"
+            stroke="var(--edge)" stroke-width="1"/>
+
+  <text x="176" y="456" text-anchor="middle" class="mono"
+        font-size="22" fill="var(--ink-faint)">ASCII</text>
+  <text x="390" y="456" text-anchor="middle" class="mono"
+        font-size="22" fill="var(--ink-faint)">CJK</text>
+  <text x="600" y="456" text-anchor="middle" class="mono"
+        font-size="22" fill="var(--ink-faint)">emoji</text>
+
+  <text x="176" y="518" text-anchor="middle" class="mono"
+        font-size="38" fill="var(--ink)">abc</text>
+  <text x="390" y="519" text-anchor="middle" class="cjk"
+        font-size="42" fill="var(--ink)">你好</text>
+  <text x="600" y="518" text-anchor="middle" class="mono"
+        font-size="38" fill="var(--ink-faint)">□</text>
+
+  <text x="176" y="578" text-anchor="middle" class="mono"
+        font-size="20" fill="var(--ink-faint)">1 cell</text>
+  <text x="390" y="578" text-anchor="middle" class="mono"
+        font-size="20" fill="var(--ink-faint)">2 cells</text>
+  <text x="600" y="578" text-anchor="middle" class="mono"
+        font-size="20" fill="var(--ink-faint)">2 cells</text>
+
+  <text x="72" y="680" class="mono" font-size="22"
+        fill="var(--ink-faint)">колонки плывут</text>
+
+  <!-- bred4 -->
+  <text x="840" y="240" class="mono" font-size="140" font-weight="700"
+        fill="var(--fg)" letter-spacing="-6">2026</text>
+  <text x="844" y="285" class="mono" font-size="26" fill="var(--muted)">bred4</text>
+
+  <rect x="840" y="420" width="680" height="180" fill="none"
+        stroke="var(--edge-dark)" stroke-width="2"/>
+  <line x1="840" y1="480" x2="1520" y2="480" stroke="var(--edge-dark)" stroke-width="1"/>
+  <line x1="840" y1="540" x2="1520" y2="540" stroke="var(--edge-dark)" stroke-width="1"/>
+  <line x1="1066" y1="420" x2="1066" y2="600" stroke="var(--edge-dark)" stroke-width="1"/>
+  <line x1="1292" y1="420" x2="1292" y2="600" stroke="var(--edge-dark)" stroke-width="1"/>
+
+  <text x="953" y="456" text-anchor="middle" class="mono"
+        font-size="22" fill="var(--muted)">ASCII</text>
+  <text x="1179" y="456" text-anchor="middle" class="mono"
+        font-size="22" fill="var(--muted)">CJK</text>
+  <text x="1406" y="456" text-anchor="middle" class="mono"
+        font-size="22" fill="var(--muted)">emoji</text>
+
+  <text x="953" y="518" text-anchor="middle" class="mono"
+        font-size="38" fill="var(--fg)">abc</text>
+  <text x="1179" y="519" text-anchor="middle" class="cjk"
+        font-size="42" fill="var(--fg)">你好</text>
+  <text x="1406" y="518" text-anchor="middle" class="emoji"
+        font-size="42">🚀</text>
+
+  <text x="953" y="578" text-anchor="middle" class="mono"
+        font-size="20" fill="var(--muted)">1 cell</text>
+  <text x="1179" y="578" text-anchor="middle" class="mono"
+        font-size="20" fill="var(--muted)">2 cells</text>
+  <text x="1406" y="578" text-anchor="middle" class="mono"
+        font-size="20" fill="var(--muted)">2 cells</text>
+
+  <text x="840" y="680" class="mono" font-size="22"
+        fill="var(--muted)">колонки совпали</text>
+</svg>
+</body>
+</html>
