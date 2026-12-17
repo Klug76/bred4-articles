@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>bred4 architecture</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f8fafc; }
+  svg { display: block; }
+  .title { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+  .h { font: 600 13.5px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+  .s { font: 11px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+  .m { font: 10.5px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+  .code { font: 11px Consolas, 'Courier New', monospace; fill: #1e3a8a; }
+  .seam { font: 11px 'Segoe UI', Arial, sans-serif; fill: #115e59; }
+  .test { font: 10.5px Consolas, 'Courier New', monospace; fill: #166534; }
+</style>
+</head>
+<body>
+<svg width="760" height="560" viewBox="0 0 760 560"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="560" fill="#f8fafc"/>
+  <text x="24" y="30" class="title">bred4 — ядро и платформенные границы</text>
+
+  <!-- platforms -->
+  <rect x="24" y="52" width="224" height="98" rx="9"
+        fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="136" y="76" text-anchor="middle" class="h">Win32 GUI</text>
+  <text x="136" y="94" text-anchor="middle" class="s" fill="#b45309">C + C++-границы</text>
+  <text x="136" y="116" text-anchor="middle" class="m">D2D/DWrite · печать</text>
+  <text x="136" y="132" text-anchor="middle" class="m">тёмное окно · IFileDialog</text>
+
+  <rect x="268" y="52" width="224" height="98" rx="9"
+        fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="380" y="76" text-anchor="middle" class="h">macOS GUI</text>
+  <text x="380" y="94" text-anchor="middle" class="s" fill="#0f766e">Swift / AppKit</text>
+  <text x="380" y="116" text-anchor="middle" class="m">EditState-оболочка</text>
+  <text x="380" y="132" text-anchor="middle" class="m">NSPrintOperation</text>
+
+  <rect x="512" y="52" width="224" height="98" rx="9"
+        fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="624" y="76" text-anchor="middle" class="h">TTY (br4)</text>
+  <text x="624" y="94" text-anchor="middle" class="s" fill="#0f766e">C / POSIX</text>
+  <text x="624" y="116" text-anchor="middle" class="m">termios · ANSI</text>
+  <text x="624" y="132" text-anchor="middle" class="m">OSC 52</text>
+
+  <!-- platform <-> seam arrows -->
+  <line x1="89"  y1="152" x2="89"  y2="186" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="236" y1="152" x2="236" y2="186" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="383" y1="152" x2="383" y2="186" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="530" y1="152" x2="530" y2="186" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="677" y1="152" x2="677" y2="186" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+
+  <!-- C interfaces -->
+  <rect x="24"  y="188" width="130" height="34" rx="6"
+        fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="89"  y="209" text-anchor="middle" class="seam">рендерер</text>
+
+  <rect x="171" y="188" width="130" height="34" rx="6"
+        fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="236" y="209" text-anchor="middle" class="seam">файловый I/O</text>
+
+  <rect x="318" y="188" width="130" height="34" rx="6"
+        fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="383" y="209" text-anchor="middle" class="seam">клипборд</text>
+
+  <rect x="465" y="188" width="130" height="34" rx="6"
+        fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="530" y="209" text-anchor="middle" class="seam">фоновый скан</text>
+
+  <rect x="612" y="188" width="130" height="34" rx="6"
+        fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="677" y="209" text-anchor="middle" class="seam">операции правки</text>
+
+  <!-- seam <-> core arrows -->
+  <line x1="89"  y1="224" x2="89"  y2="262" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="236" y1="224" x2="236" y2="262" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="383" y1="224" x2="383" y2="262" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="530" y1="224" x2="530" y2="262" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="677" y1="224" x2="677" y2="262" stroke="#94a3b8"
+        stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+
+  <!-- core -->
+  <rect x="24" y="264" width="712" height="164" rx="10"
+        fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="40" y="290" class="h" fill="#1e3a8a">Ядро C17 — без windows.h</text>
+  <text x="720" y="289" text-anchor="end" class="m">не знает про ОС</text>
+
+  <rect x="40"  y="306" width="210" height="34" rx="6"
+        fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="145" y="327" text-anchor="middle" class="code">brd_doc</text>
+
+  <rect x="270" y="306" width="210" height="34" rx="6"
+        fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="375" y="327" text-anchor="middle" class="code">brd_edit_state</text>
+
+  <rect x="500" y="306" width="210" height="34" rx="6"
+        fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="605" y="327" text-anchor="middle" class="code">brd_lex</text>
+
+  <rect x="40"  y="352" width="210" height="34" rx="6"
+        fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="145" y="373" text-anchor="middle" class="code">brd_wrap</text>
+
+  <rect x="270" y="352" width="210" height="34" rx="6"
+        fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="375" y="373" text-anchor="middle" class="code">brd_search</text>
+
+  <rect x="500" y="352" width="210" height="34" rx="6"
+        fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="605" y="373" text-anchor="middle" class="code">flo_pool</text>
+
+  <!-- tests -->
+  <line x1="380" y1="452" x2="380" y2="430" stroke="#16a34a"
+        stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrg)"/>
+  <text x="392" y="445" class="m" fill="#16a34a">проверяют</text>
+
+  <rect x="24" y="452" width="712" height="84" rx="10"
+        fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="5 4"/>
+  <text x="40" y="476" class="h" fill="#166534">Тесты — держат границу</text>
+  <text x="40" y="494" class="m" fill="#166534">76 записей ctest · герметичные · виртуальное время · без окон и фокуса</text>
+
+  <rect x="40"  y="506" width="125" height="22" rx="5"
+        fill="#dcfce7" stroke="#86efac"/>
+  <text x="102" y="521" text-anchor="middle" class="test">core_pure</text>
+
+  <rect x="177" y="506" width="125" height="22" rx="5"
+        fill="#dcfce7" stroke="#86efac"/>
+  <text x="239" y="521" text-anchor="middle" class="test">core_layers</text>
+
+  <rect x="314" y="506" width="125" height="22" rx="5"
+        fill="#dcfce7" stroke="#86efac"/>
+  <text x="376" y="521" text-anchor="middle" class="test">test_hermetic</text>
+
+  <rect x="451" y="506" width="125" height="22" rx="5"
+        fill="#dcfce7" stroke="#86efac"/>
+  <text x="513" y="521" text-anchor="middle" class="test">test_edit_replay</text>
+</svg>
+</body>
+</html>
