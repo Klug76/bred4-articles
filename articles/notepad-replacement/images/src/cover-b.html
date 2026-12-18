@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<title>Bred4 — обложка</title>
+<style>
+  :root {
+    --paper: #f5f4f0;
+    --ink: #111827;
+    --ink-soft: #6b7280;
+    --ink-faint: #6b7280;
+    --navy-1: #0b1b2e;
+    --navy-2: #16395c;
+    --grid-line: rgba(76, 154, 255, 0.12);
+    --edge-left: rgba(17, 24, 39, 0.28);
+    --edge-dark: rgba(148, 163, 184, 0.38);
+    --label-dark: #8fa3b8;
+    --text-dark: #e6edf3;
+    --year-dark: #c9ddf5;
+    --selection: rgba(76, 154, 255, 0.32);
+    --caret: #7dd3fc;
+    --accent: #4c9aff;
+    --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+    --cjk: "Microsoft YaHei", "Yu Gothic", "Malgun Gothic", sans-serif;
+    --emoji: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    width: 1600px;
+    height: 900px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--navy-1);
+  }
+  svg { display: block; }
+  text { font-family: var(--mono); }
+  .cjk { font-family: var(--cjk); }
+  .emoji { font-family: var(--emoji); }
+  .paper { fill: var(--paper); }
+  .navy { fill: url(#navy); }
+  .grid-line { fill: none; stroke: var(--grid-line); }
+  .edge-left { fill: none; stroke: var(--edge-left); }
+  .edge-dark { fill: none; stroke: var(--edge-dark); }
+  .seam { fill: var(--accent); opacity: 0.9; }
+  .name-left { fill: var(--ink); font-size: 96px; font-weight: 700; letter-spacing: -4px; }
+  .name-right { fill: var(--accent); font-size: 96px; font-weight: 700; letter-spacing: -4px; }
+  .year-left { fill: var(--ink-soft); font-size: 24px; }
+  .year-right { fill: var(--label-dark); font-size: 24px; }
+  .t-label-left { fill: var(--ink-faint); font-size: 22px; }
+  .t-label-dark { fill: var(--label-dark); font-size: 22px; }
+  .t-glyph-left { fill: var(--ink); font-size: 38px; }
+  .t-glyph-dark { fill: var(--text-dark); font-size: 38px; }
+  .t-cell-left { fill: var(--ink-faint); font-size: 20px; }
+  .t-cell-dark { fill: var(--label-dark); font-size: 20px; }
+  .selection { fill: var(--selection); }
+  .caret { stroke: var(--caret); stroke-width: 4; stroke-linecap: square; }
+  .arrow { stroke: var(--accent); stroke-width: 3; fill: none; opacity: 0.9; }
+  .arrow-head { fill: var(--accent); opacity: 0.95; }
+  .thread-dot { fill: var(--accent); }
+  .note-left { fill: var(--ink-faint); font-size: 22px; }
+  .note-right { fill: var(--label-dark); font-size: 22px; }
+</style>
+</head>
+<body>
+<svg width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-label="Bred4: слева бумажный Bred3 2015 с разъехавшимися колонками, справа тёмно-синий Bred4 2026 с выровненной сеткой, синей кареткой и выделением широкой клетки"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1b2e"/>
+      <stop offset="1" stop-color="#16395c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4c9aff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#4c9aff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path class="grid-line" d="M80 0H0V80"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="900" class="paper"/>
+  <rect x="800" width="800" height="900" class="navy"/>
+  <rect x="800" width="800" height="900" fill="url(#grid)"/>
+  <ellipse cx="1180" cy="430" rx="380" ry="280" fill="url(#glow)"/>
+  <rect class="seam" x="798" y="360" width="2" height="540"/>
+
+  <text x="220" y="250" class="name-left">Bred3</text>
+  <text x="224" y="300" class="year-left">2015</text>
+  <text x="880" y="250" class="name-right">Bred4</text>
+  <text x="884" y="300" class="year-right">2026</text>
+
+  <g class="arrow">
+    <line x1="540" y1="340" x2="838" y2="340"/>
+  </g>
+  <circle class="thread-dot" cx="540" cy="340" r="3.5"/>
+  <path class="arrow-head" d="M852 340 l-14 -8 v16 z"/>
+
+  <g class="edge-left">
+    <rect x="220" y="420" width="500" height="180" stroke-width="1.5"/>
+    <line x1="220" y1="480" x2="720" y2="480" stroke-width="1"/>
+    <line x1="220" y1="540" x2="720" y2="540" stroke-width="1"/>
+    <line x1="387" y1="420" x2="387" y2="600" stroke-width="1"/>
+  </g>
+  <polyline class="edge-left" points="553,420 553,500 573,500 573,600" stroke-width="1"/>
+  <text x="303" y="456" text-anchor="middle" class="t-label-left">ASCII</text>
+  <text x="470" y="456" text-anchor="middle" class="t-label-left">CJK</text>
+  <text x="637" y="456" text-anchor="middle" class="t-label-left">emoji</text>
+  <text x="303" y="518" text-anchor="middle" class="t-glyph-left">a</text>
+  <text x="470" y="519" text-anchor="middle" class="t-glyph-left cjk">你</text>
+  <text x="637" y="518" text-anchor="middle" class="t-glyph-left">□</text>
+  <text x="303" y="578" text-anchor="middle" class="t-cell-left">1 cell</text>
+  <text x="470" y="578" text-anchor="middle" class="t-cell-left">2 cells</text>
+  <text x="637" y="578" text-anchor="middle" class="t-cell-left">2 cells</text>
+  <text x="220" y="680" class="note-left">колонки плывут</text>
+
+  <g class="edge-dark">
+    <rect x="880" y="420" width="500" height="180" stroke-width="2"/>
+    <line x1="880" y1="480" x2="1380" y2="480" stroke-width="1"/>
+    <line x1="880" y1="540" x2="1380" y2="540" stroke-width="1"/>
+    <line x1="1047" y1="420" x2="1047" y2="600" stroke-width="1"/>
+    <line x1="1213" y1="420" x2="1213" y2="600" stroke-width="1"/>
+  </g>
+  <rect class="selection" x="1097" y="494" width="66" height="44" rx="4"/>
+  <line class="caret" x1="1163" y1="490" x2="1163" y2="542"/>
+  <text x="963" y="456" text-anchor="middle" class="t-label-dark">ASCII</text>
+  <text x="1130" y="456" text-anchor="middle" class="t-label-dark">CJK</text>
+  <text x="1297" y="456" text-anchor="middle" class="t-label-dark">emoji</text>
+  <text x="963" y="518" text-anchor="middle" class="t-glyph-dark">a</text>
+  <text x="1130" y="519" text-anchor="middle" class="t-glyph-dark cjk">你</text>
+  <text x="1297" y="518" text-anchor="middle" class="t-glyph-dark emoji">🚀</text>
+  <text x="963" y="578" text-anchor="middle" class="t-cell-dark">1 cell</text>
+  <text x="1130" y="578" text-anchor="middle" class="t-cell-dark">2 cells</text>
+  <text x="1297" y="578" text-anchor="middle" class="t-cell-dark">2 cells</text>
+  <text x="880" y="680" class="note-right">колонки совпали</text>
+</svg>
+</body>
+</html>
