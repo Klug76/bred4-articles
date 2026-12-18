@@ -5,9 +5,10 @@
 Текст и изображения в каталоге `articles/` распространяются по лицензии
 [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
 
-## Код, данные и скиллы
+## Код, данные, скиллы и служебные документы
 
-Скрипты и данные в `articles/*/data/` и скиллы в `skills/` распространяются по лицензии MIT:
+Скрипты и данные в `tools/`, `articles/*/data/`, скиллы в `skills/`, а также
+служебные документы `AGENTS.md` и `memo/` распространяются по лицензии MIT:
 
 Copyright (c) 2026 Klug76
 

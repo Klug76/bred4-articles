@@ -1,6 +1,6 @@
 # Bred4 — статьи и материалы
 
-Статьи о разработке [Bred4](https://github.com/Klug76/bred4) — замены «Блокнота» для Windows и macOS. Позже сюда же попадут скиллы для AI-агентов, которыми хочется поделиться.
+Статьи и материалы о разработке [Bred4](https://github.com/Klug76/bred4) — замены «Блокнота» для Windows и macOS: статьи и скиллы для AI-агентов.
 
 Articles and agent skills around Bred4, a Notepad replacement for Windows and macOS.
 
@@ -18,6 +18,10 @@ Articles and agent skills around Bred4, a Notepad replacement for Windows and ma
 
 Подробности — [skills/README.md](skills/README.md).
 
+## Проверки
+
+Проверка статей: `python tools/check_article.py`. Тесты: `python -I -m unittest discover -s tools/tests`. Скриншоты и VM — [tools/shots/README.md](tools/shots/README.md).
+
 ## Лицензии
 
-Текст и изображения статей — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), код и скиллы — MIT. Подробности — [LICENSE.md](LICENSE.md).
+Текст и изображения статей — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), код, скиллы и служебные документы — MIT. Подробности — [LICENSE.md](LICENSE.md).
