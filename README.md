@@ -1,6 +1,6 @@
 # Bred4 — статьи и материалы
 
-Статьи и материалы о разработке [Bred4](https://github.com/Klug76/bred4) — замены «Блокнота» для Windows и macOS: статьи и скиллы для AI-агентов.
+Материалы о разработке [Bred4](https://github.com/Klug76/bred4) — замены «Блокнота» для Windows и macOS: статьи и скиллы для AI-агентов.
 
 Articles and agent skills around Bred4, a Notepad replacement for Windows and macOS.
 
