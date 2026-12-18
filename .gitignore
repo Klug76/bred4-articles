@@ -2,3 +2,22 @@ notes/
 
 # Temporary timestamped handoff snapshots (read-only context, not records)
 handoff/
+
+.zcode/
+nul
+
+# Portable article facts are tracked; host facts and chronology stay local.
+memo/facts-*.md
+!memo/facts-common.md
+memo/log-*.md
+
+# Screenshot harness outputs and local inputs
+tools/shots/out/
+tools/shots/final/
+tools/shots/*.exe
+tools/shots/assets.zip
+tools/shots/jquery.min.js
+tools/shots/**/*.local.ps1
+
+__pycache__/
+*.pyc

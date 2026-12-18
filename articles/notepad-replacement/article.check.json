@@ -1,0 +1,27 @@
+{
+  "version": "0.3.0",
+  "image_width": 760,
+  "image_sizes": {
+    "images/fig-01-bred3.jpg": { "width": 300, "height": 223 },
+    "images/fig-02-bred3-vs-bred4.png": { "width": 760, "height": 444 },
+    "images/fig-03-architecture.png": { "width": 760, "height": 560 },
+    "images/fig-04-minified-wrap.png": { "width": 760, "height": 563 },
+    "images/fig-05-open-dialog.png": { "width": 760, "height": 423 },
+    "images/fig-06-bred4-main.png": { "width": 760, "height": 720 }
+  },
+  "cover": {
+    "path": "images/cover.png",
+    "width": 1600,
+    "height": 900
+  },
+  "banned_terms": [
+    "0.2.1",
+    "гейт",
+    "foo4.txt",
+    "76 записей"
+  ],
+  "required_files": [
+    "images/cover.png"
+  ],
+  "leak_allow": []
+}

@@ -1,0 +1,40 @@
+name: Check articles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'tools/check_article.py'
+      - 'tools/tests/**'
+      - '.github/workflows/check-articles.yml'
+  pull_request:
+    paths:
+      - 'articles/**'
+      - 'tools/check_article.py'
+      - 'tools/tests/**'
+      - '.github/workflows/check-articles.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-articles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Python
+        run: python3 --version
+
+      - name: Check articles
+        run: python3 -I tools/check_article.py
+
+      - name: Tests
+        run: python3 -I -m unittest discover -s tools/tests -v
