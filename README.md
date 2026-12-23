@@ -8,7 +8,7 @@ Articles and agent skills around Bred4, a Notepad replacement for Windows and ma
 
 | Статья | Статус | Habr | Исходник |
 |---|---|---|---|
-| Замена «Блокнота» | в песочнице Хабра (ожидает модерации) | [habr.com/ru/sandbox/321728](https://habr.com/ru/sandbox/321728/) | [article.md](articles/notepad-replacement/article.md) |
+| Замена «Блокнота» | отклонена песочницей Хабра (2026-12-23, п.4); повторная подача не планируется | [habr.com/ru/sandbox/321728](https://habr.com/ru/sandbox/321728/) | [article.md](articles/notepad-replacement/article.md) |
 
 ## Скиллы
 
